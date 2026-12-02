@@ -4,6 +4,7 @@
 
 ## 下载
 
+- 在线下载页：<https://torvalds-liang.github.io/WildChickenSuperComputing/>
 - 最新版：<https://github.com/Torvalds-LIANG/WildChickenSuperComputing/releases/latest>
 - 文件：`asc-skill-tree-portable.zip`（276,518,687 字节，约 264 MiB）
 - SHA-256：`ED136ED1669109563F54C1C8C19588FF6B44DE2B6114BA6DDCC18C90970D2005`

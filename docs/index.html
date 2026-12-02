@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASC27 学习实验台</title>
+<style>
+  :root { color-scheme: dark; --mint: #aef2d8; --ink: #e7efec; --muted: #8e9b98; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #070c0d;
+    background-image: radial-gradient(circle, rgba(255,255,255,.055) 1px, transparent 1.2px);
+    background-size: 26px 26px;
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    overflow: hidden;
+  }
+  .map { position: fixed; inset: 0; pointer-events: none; user-select: none; }
+  .map svg { width: 100%; height: 100%; display: block; opacity: .9; }
+  .region polygon { fill: var(--region); fill-opacity: .045; stroke: var(--region); stroke-opacity: .4; stroke-width: 1.3; stroke-dasharray: 7 8; }
+  .region text { fill: var(--region); fill-opacity: .72; font-size: 15px; font-weight: 600; letter-spacing: .4px; }
+  .edge { stroke: var(--edge); stroke-opacity: .2; stroke-width: 1.15; }
+  .edge.e1 { stroke-opacity: .26; } .edge.e2 { stroke-opacity: .15; }
+  .node-ring { fill: #0a1112; stroke: var(--track); stroke-opacity: .85; stroke-width: 1.4; }
+  .node-dot { fill: var(--track); fill-opacity: .9; }
+  .node-title { fill: #ccdad6; font-size: 14px; opacity: .85; }
+  .node-float { animation: float var(--duration) ease-in-out infinite; animation-delay: var(--delay); will-change: transform; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--amp) * -1)); } }
+  .veil { position: fixed; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 44% 34% at 50% 47%, rgba(7,12,13,.86) 0%, rgba(7,12,13,.55) 52%, rgba(7,12,13,0) 100%),
+      linear-gradient(180deg, rgba(7,12,13,.42) 0%, rgba(7,12,13,0) 32%, rgba(7,12,13,0) 70%, rgba(7,12,13,.55) 100%);
+  }
+  main { position: relative; z-index: 2; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+  h1 { max-width: 100%; text-shadow: 0 2px 30px rgba(7,12,13,.85); margin: 0 0 clamp(26px, 4vh, 44px); font-size: clamp(38px, 6.4vw, 86px); font-weight: 800; letter-spacing: -.03em; line-height: 1.04; }
+  .download {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-width: clamp(220px, 24vw, 300px); padding: 17px 34px;
+    background: var(--mint); color: #06110d; border-radius: 3px;
+    font-size: clamp(17px, 1.7vw, 21px); font-weight: 800; text-decoration: none;
+    transition: transform .16s ease, background .16s ease;
+  }
+  .download:hover { transform: translateY(-2px); background: #c4f8e5; }
+  .download:active { transform: translateY(0); }
+  .meta { margin: 20px 0 0; color: var(--muted); font-size: clamp(12px, 1.15vw, 14px); letter-spacing: .06em; }
+  .hash { margin: 7px 0 0; color: #667572; font: 11px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .02em; }
+  @media (max-width: 640px) { body { background-size: 22px 22px; } .map svg { opacity: .72; } h1 { font-size: clamp(24px, 7.2vw, 40px); padding: 0 8px; } .download { min-width: 200px; } }
+  @media (prefers-reduced-motion: reduce) { .node-float { animation: none; } }
+</style>
+</head>
+<body>
+  <div class="map" aria-hidden="true">
+    <svg viewBox="0 0 3110 1290" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <g class="edges"><line x1="123" y1="346" x2="341" y2="346" style="--edge:#91a7b8" class="edge e0"></line>
+<line x1="341" y1="346" x2="559" y2="213" style="--edge:#91a7b8" class="edge e1"></line>
+<line x1="341" y1="346" x2="559" y2="397" style="--edge:#91a7b8" class="edge e2"></line>
+<line x1="559" y1="397" x2="777" y2="302" style="--edge:#91a7b8" class="edge e0"></line>
+<line x1="559" y1="397" x2="777" y2="495" style="--edge:#91a7b8" class="edge e1"></line>
+<line x1="777" y1="495" x2="995" y2="495" style="--edge:#91a7b8" class="edge e2"></line>
+<line x1="995" y1="495" x2="1213" y2="305" style="--edge:#91a7b8" class="edge e0"></line>
+<line x1="777" y1="302" x2="1213" y2="305" style="--edge:#91a7b8" class="edge e1"></line>
+<line x1="123" y1="346" x2="341" y2="154" style="--edge:#8fa3b8" class="edge e2"></line>
+<line x1="123" y1="154" x2="341" y2="154" style="--edge:#8fa3b8" class="edge e0"></line>
+<line x1="341" y1="154" x2="1431" y2="154" style="--edge:#8fa3b8" class="edge e1"></line>
+<line x1="1213" y1="305" x2="1431" y2="154" style="--edge:#8fa3b8" class="edge e2"></line>
+<line x1="1431" y1="154" x2="1649" y2="154" style="--edge:#8fa3b8" class="edge e0"></line>
+<line x1="1649" y1="154" x2="1867" y2="103" style="--edge:#8fa3b8" class="edge e1"></line>
+<line x1="1649" y1="154" x2="1867" y2="239" style="--edge:#8fa3b8" class="edge e2"></line>
+<line x1="1213" y1="305" x2="1867" y2="239" style="--edge:#8fa3b8" class="edge e0"></line>
+<line x1="1649" y1="154" x2="1867" y2="360" style="--edge:#8fa3b8" class="edge e1"></line>
+<line x1="1649" y1="625" x2="1867" y2="360" style="--edge:#8fa3b8" class="edge e2"></line>
+<line x1="995" y1="495" x2="1213" y2="628" style="--edge:#d1a45f" class="edge e0"></line>
+<line x1="341" y1="154" x2="1213" y2="628" style="--edge:#d1a45f" class="edge e1"></line>
+<line x1="1213" y1="628" x2="1431" y2="627" style="--edge:#d1a45f" class="edge e2"></line>
+<line x1="777" y1="302" x2="1431" y2="627" style="--edge:#d1a45f" class="edge e0"></line>
+<line x1="1431" y1="627" x2="1649" y2="496" style="--edge:#d1a45f" class="edge e1"></line>
+<line x1="1649" y1="496" x2="1867" y2="500" style="--edge:#d1a45f" class="edge e2"></line>
+<line x1="1213" y1="628" x2="1649" y2="625" style="--edge:#d1a45f" class="edge e0"></line>
+<line x1="1431" y1="154" x2="1649" y2="625" style="--edge:#d1a45f" class="edge e1"></line>
+<line x1="1213" y1="305" x2="1431" y2="794" style="--edge:#69c5b3" class="edge e2"></line>
+<line x1="1431" y1="794" x2="1649" y2="795" style="--edge:#69c5b3" class="edge e0"></line>
+<line x1="1431" y1="627" x2="1649" y2="795" style="--edge:#69c5b3" class="edge e1"></line>
+<line x1="1649" y1="795" x2="1867" y2="796" style="--edge:#69c5b3" class="edge e2"></line>
+<line x1="1649" y1="496" x2="1867" y2="796" style="--edge:#69c5b3" class="edge e0"></line>
+<line x1="1649" y1="625" x2="1867" y2="796" style="--edge:#69c5b3" class="edge e1"></line>
+<line x1="995" y1="495" x2="1431" y2="950" style="--edge:#b9a1df" class="edge e2"></line>
+<line x1="1213" y1="305" x2="1431" y2="950" style="--edge:#b9a1df" class="edge e0"></line>
+<line x1="1431" y1="950" x2="1649" y2="951" style="--edge:#b9a1df" class="edge e1"></line>
+<line x1="1649" y1="951" x2="2085" y2="950" style="--edge:#b9a1df" class="edge e2"></line>
+<line x1="1867" y1="500" x2="2085" y2="950" style="--edge:#b9a1df" class="edge e0"></line>
+<line x1="2085" y1="950" x2="2303" y2="950" style="--edge:#b9a1df" class="edge e1"></line>
+<line x1="1867" y1="239" x2="2303" y2="950" style="--edge:#b9a1df" class="edge e2"></line>
+<line x1="777" y1="302" x2="1649" y2="1085" style="--edge:#df9973" class="edge e0"></line>
+<line x1="1431" y1="627" x2="1649" y2="1085" style="--edge:#df9973" class="edge e1"></line>
+<line x1="1649" y1="625" x2="1867" y2="1038" style="--edge:#df9973" class="edge e2"></line>
+<line x1="1649" y1="1085" x2="1867" y2="1038" style="--edge:#df9973" class="edge e0"></line>
+<line x1="1649" y1="1085" x2="1867" y2="1185" style="--edge:#df9973" class="edge e1"></line>
+<line x1="1431" y1="154" x2="1867" y2="1185" style="--edge:#df9973" class="edge e2"></line>
+<line x1="1867" y1="1185" x2="2085" y2="1090" style="--edge:#df9973" class="edge e0"></line>
+<line x1="1867" y1="1038" x2="2085" y2="1090" style="--edge:#df9973" class="edge e1"></line>
+<line x1="1867" y1="103" x2="2085" y2="1090" style="--edge:#df9973" class="edge e2"></line>
+<line x1="2085" y1="1090" x2="2303" y2="1090" style="--edge:#df9973" class="edge e0"></line>
+<line x1="1867" y1="239" x2="2303" y2="1090" style="--edge:#df9973" class="edge e1"></line>
+<line x1="1649" y1="1085" x2="2085" y2="540" style="--edge:#e4c86d" class="edge e2"></line>
+<line x1="1867" y1="103" x2="2085" y2="540" style="--edge:#e4c86d" class="edge e0"></line>
+<line x1="2085" y1="540" x2="2303" y2="540" style="--edge:#e4c86d" class="edge e1"></line>
+<line x1="995" y1="495" x2="2303" y2="540" style="--edge:#e4c86d" class="edge e2"></line>
+<line x1="2303" y1="540" x2="2521" y2="540" style="--edge:#e4c86d" class="edge e0"></line>
+<line x1="1867" y1="500" x2="2521" y2="540" style="--edge:#e4c86d" class="edge e1"></line>
+<line x1="2521" y1="540" x2="2739" y2="540" style="--edge:#e4c86d" class="edge e2"></line>
+<line x1="1867" y1="239" x2="2739" y2="540" style="--edge:#e4c86d" class="edge e0"></line>
+<line x1="2739" y1="540" x2="2957" y2="541" style="--edge:#e4c86d" class="edge e1"></line>
+<line x1="2521" y1="782" x2="2957" y2="541" style="--edge:#e4c86d" class="edge e2"></line>
+<line x1="1867" y1="796" x2="2521" y2="782" style="--edge:#7fc8d9" class="edge e0"></line>
+<line x1="2303" y1="950" x2="2521" y2="782" style="--edge:#7fc8d9" class="edge e1"></line>
+<line x1="2303" y1="1090" x2="2521" y2="782" style="--edge:#7fc8d9" class="edge e2"></line></g>
+      <g class="regions"><g class="region" style="--region:#91a7b8">
+      <polygon points="29,80 217,80 653,139 1307,231 1307,425 1089,615 683,615 29,466"></polygon>
+      <text x="45" y="104">编程地基</text>
+    </g>
+<g class="region" style="--region:#8fa3b8">
+      <polygon points="247,80 1773,29 1961,29 1961,480 1773,480 247,274"></polygon>
+      <text x="263" y="53">构建与实验</text>
+    </g>
+<g class="region" style="--region:#d1a45f">
+      <polygon points="1119,554 1555,422 1743,422 1961,426 1961,620 1743,745 1525,747 1307,748 1119,748"></polygon>
+      <text x="1135" y="446">并行基础</text>
+    </g>
+<g class="region" style="--region:#69c5b3">
+      <polygon points="1337,720 1525,720 1961,722 1961,916 1773,916 1337,914"></polygon>
+      <text x="1353" y="744">Monte Carlo</text>
+    </g>
+<g class="region" style="--region:#b9a1df">
+      <polygon points="1337,876 2397,876 2397,1070 1743,1071 1555,1071 1337,1070"></polygon>
+      <text x="1353" y="900">量子计算</text>
+    </g>
+<g class="region" style="--region:#df9973">
+      <polygon points="1555,1011 1773,964 1961,964 2397,1016 2397,1210 1961,1305 1773,1305 1555,1205"></polygon>
+      <text x="1571" y="988">CloverLeaf</text>
+    </g>
+<g class="region" style="--region:#e4c86d">
+      <polygon points="1991,466 2833,466 3051,467 3051,661 2863,661 1991,660"></polygon>
+      <text x="2007" y="490">GEMM</text>
+    </g>
+<g class="region" style="--region:#7fc8d9">
+      <polygon points="2427,708 2615,708 2615,902 2427,902"></polygon>
+      <text x="2443" y="732">共同交付</text>
+    </g></g>
+      <g class="nodes"><g class="node-wrap" transform="translate(123,154)" style="--track:#91a7b8">
+      <g class="node-float" style="--delay:-0.00s;--duration:6.50s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">终端、路径与目录</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(123,346)" style="--track:#91a7b8">
+      <g class="node-float" style="--delay:-1.37s;--duration:7.65s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">第一个 C++ 程序</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(341,346)" style="--track:#91a7b8">
+      <g class="node-float" style="--delay:-2.74s;--duration:8.80s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">变量与算术运算</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(559,213)" style="--track:#91a7b8">
+      <g class="node-float" style="--delay:-4.11s;--duration:9.95s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">分支与边界条件</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(559,397)" style="--track:#91a7b8">
+      <g class="node-float" style="--delay:-5.48s;--duration:11.10s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">循环与累计</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(777,302)" style="--track:#91a7b8">
+      <g class="node-float" style="--delay:-6.85s;--duration:6.50s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">数组、下标与二维网格</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(777,495)" style="--track:#91a7b8">
+      <g class="node-float" style="--delay:-1.22s;--duration:7.65s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">vector 与数据容器</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(995,495)" style="--track:#91a7b8">
+      <g class="node-float" style="--delay:-2.59s;--duration:8.80s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">函数、引用与数值误差</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1213,305)" style="--track:#91a7b8">
+      <g class="node-float" style="--delay:-3.96s;--duration:9.95s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">文件、命令行参数与二进制</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(341,154)" style="--track:#8fa3b8">
+      <g class="node-float" style="--delay:-5.33s;--duration:11.10s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">g++ 编译与诊断</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1431,154)" style="--track:#8fa3b8">
+      <g class="node-float" style="--delay:-6.70s;--duration:6.50s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">Makefile 与增量构建</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1649,154)" style="--track:#8fa3b8">
+      <g class="node-float" style="--delay:-1.07s;--duration:7.65s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">计时、基线与加速比</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1867,103)" style="--track:#8fa3b8">
+      <g class="node-float" style="--delay:-2.44s;--duration:8.80s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">热点、测量与受控实验</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1867,239)" style="--track:#8fa3b8">
+      <g class="node-float" style="--delay:-3.81s;--duration:9.95s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">Slurm 作业脚本与日志</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1867,360)" style="--track:#8fa3b8">
+      <g class="node-float" style="--delay:-5.18s;--duration:11.10s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">HPL 的 NB 与 P×Q：受控实验</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1213,628)" style="--track:#d1a45f">
+      <g class="node-float" style="--delay:-6.55s;--duration:6.50s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">OpenMP 线程组</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1431,627)" style="--track:#d1a45f">
+      <g class="node-float" style="--delay:-0.92s;--duration:7.65s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">parallel for 与迭代独立</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1649,496)" style="--track:#d1a45f">
+      <g class="node-float" style="--delay:-2.29s;--duration:8.80s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">reduction 与调度</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1867,500)" style="--track:#d1a45f">
+      <g class="node-float" style="--delay:-3.66s;--duration:9.95s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">数据竞争、同步与伪共享</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1649,625)" style="--track:#d1a45f">
+      <g class="node-float" style="--delay:-5.03s;--duration:11.10s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">MPI rank、分片与归约</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1431,794)" style="--track:#69c5b3">
+      <g class="node-float" style="--delay:-6.40s;--duration:6.50s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">随机数、种子与均匀采样</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1649,795)" style="--track:#69c5b3">
+      <g class="node-float" style="--delay:-0.77s;--duration:7.65s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">Monte Carlo 计算 π</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1867,796)" style="--track:#69c5b3">
+      <g class="node-float" style="--delay:-2.14s;--duration:8.80s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">独立随机流与并行归约</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1431,950)" style="--track:#b9a1df">
+      <g class="node-float" style="--delay:-3.51s;--duration:9.95s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">量子态、复数与归一化</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1649,951)" style="--track:#b9a1df">
+      <g class="node-float" style="--delay:-4.88s;--duration:11.10s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">H/X/Y/Z/S 门与线路顺序</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(2085,950)" style="--track:#b9a1df">
+      <g class="node-float" style="--delay:-6.25s;--duration:6.50s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">符号化量子门与批量并行</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(2303,950)" style="--track:#b9a1df">
+      <g class="node-float" style="--delay:-0.62s;--duration:7.65s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">量子模拟完整交付</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1649,1085)" style="--track:#df9973">
+      <g class="node-float" style="--delay:-1.99s;--duration:8.80s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">二维 stencil 与 halo</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1867,1038)" style="--track:#df9973">
+      <g class="node-float" style="--delay:-3.36s;--duration:9.95s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">区域分解与边界交换</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(1867,1185)" style="--track:#df9973">
+      <g class="node-float" style="--delay:-4.73s;--duration:11.10s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">CloverLeaf 数据布局与内核</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(2085,1090)" style="--track:#df9973">
+      <g class="node-float" style="--delay:-6.10s;--duration:6.50s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">CloverLeaf CPU 优化实验</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(2303,1090)" style="--track:#df9973">
+      <g class="node-float" style="--delay:-0.47s;--duration:7.65s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">CloverLeaf 提交包与复现</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(2085,540)" style="--track:#e4c86d">
+      <g class="node-float" style="--delay:-1.84s;--duration:8.80s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">内存层次、缓存与 Roofline</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(2303,540)" style="--track:#e4c86d">
+      <g class="node-float" style="--delay:-3.21s;--duration:9.95s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">GEMM 下标与正确基线</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(2521,540)" style="--track:#e4c86d">
+      <g class="node-float" style="--delay:-4.58s;--duration:11.10s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">循环交换、分块与 OpenMP GEMM</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(2739,540)" style="--track:#e4c86d">
+      <g class="node-float" style="--delay:-5.95s;--duration:6.50s;--amp:6.4px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">CUDA 执行模型与共享内存</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(2957,541)" style="--track:#e4c86d">
+      <g class="node-float" style="--delay:-0.32s;--duration:7.65s;--amp:3.0px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">HGEMM 终点：V100 优化与证据</text>
+      </g>
+    </g>
+<g class="node-wrap" transform="translate(2521,782)" style="--track:#7fc8d9">
+      <g class="node-float" style="--delay:-1.69s;--duration:8.80s;--amp:4.7px">
+        <circle class="node-ring" r="11"></circle>
+        <circle class="node-dot" r="4"></circle>
+        <text class="node-title" y="28" text-anchor="middle">复现包、版本差异与实验报告</text>
+      </g>
+    </g></g>
+    </svg>
+  </div>
+  <div class="veil" aria-hidden="true"></div>
+  <main>
+    <h1>ASC27 学习实验台</h1>
+    <a class="download" href="https://github.com/Torvalds-LIANG/WildChickenSuperComputing/releases/download/v2.0.0/asc-skill-tree-portable.zip">下载</a>
+    <p class="meta">v2.0.0 · Windows x64 · 264 MB</p>
+    <p class="hash" title="ED136ED1669109563F54C1C8C19588FF6B44DE2B6114BA6DDCC18C90970D2005">SHA-256 ED136ED16691…C90970D2005</p>
+  </main>
+</body>
+</html>
