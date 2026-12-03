@@ -1,4 +1,4 @@
-# ASC27 学习实验台 2.0.2 · 便携版
+# ASC27 学习实验台 2.0.3 · 便携版
 
 给零基础备赛 ASC27 的本地自学软件：**38 课 / 114 个练习**。课程内代码框可以直接编辑，并用**当前编辑内容**真实编译/执行，显示工具链、标准输出、错误输出和退出码。内置 C++17、Bash、Make、OpenMP、MS-MPI、OpenBLAS、HPL 2.3、CloverLeaf 与 clang-format，下载解压即可使用，不依赖本机 Node、编译器或 MPI。
 
@@ -6,12 +6,18 @@
 
 - 在线下载页：<https://torvalds-liang.github.io/WildChickenSuperComputing/>
 - 最新版：<https://github.com/Torvalds-LIANG/WildChickenSuperComputing/releases/latest>
-- 文件：`asc-skill-tree-portable.zip`（276,521,877 字节，约 264 MiB）
-- SHA-256：`1BE7A9B4CAE72C541F6F1D159BD43D393F984DB39EEC5B74B017F35B7473279E`
-- 解压后约 928 MiB（973,171,193 字节）
+- 文件：`asc-skill-tree-portable.zip`（276,522,144 字节，约 264 MiB）
+- SHA-256：`5094F8917AD6DE042BDCE195488287FA75767F18D7764969E29407F7F260AE0E`
+- 解压后约 928 MiB（973,172,212 字节）
 - 平台：Windows 10 / 11 x64
 
 ## 使用
+
+## 2.0.3 修复
+
+- 代码题不再用源码 token 强制某种写法，改为只按真实编译和隐藏测试判分；`sum += x` 与 `sum = sum + x`、`std::cin` 与 `using namespace std; cin`、`a[2]` 与 `a.at(2)` 等等价写法都能通过。
+- 37 道代码题增加“正确解 / 格式化后 / using namespace / 等价写法”四类回归。
+- 保留 2.0.1 的工程命令/实机命令分类和课内示例缺文件修复。
 
 ## 2.0.2 修复
 
