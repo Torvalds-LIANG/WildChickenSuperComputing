@@ -44,6 +44,16 @@
   }
   .download:hover { transform: translateY(-2px); background: #c4f8e5; }
   .download:active { transform: translateY(0); }
+  .actions { display: flex; flex-direction: column; align-items: center; gap: 13px; }
+  .download.pet {
+    background: transparent; color: var(--mint); border: 1px solid rgba(174,242,216,.42);
+    font-size: clamp(14px, 1.45vw, 17px); font-weight: 700; padding: 13px 28px;
+  }
+  .download.pet:hover { background: rgba(174,242,216,.12); }
+  .pet-note { margin: 15px 0 0; color: #829793; font-size: clamp(11px, 1.05vw, 13px); letter-spacing: .03em; }
+  .hint { margin: 22px 0 0; color: #74887f; font-size: clamp(11px, 1.05vw, 13px); letter-spacing: .04em; }
+  .hint a { color: var(--mint); text-decoration: none; }
+  .hint a:hover { text-decoration: underline; }
   .meta { margin: 20px 0 0; color: var(--muted); font-size: clamp(12px, 1.15vw, 14px); letter-spacing: .06em; }
   .hash { margin: 7px 0 0; color: #667572; font: 11px/1.5 ui-monospace, Consolas, monospace; letter-spacing: .02em; }
   @media (max-width: 640px) {
@@ -386,9 +396,14 @@
   <div class="veil" aria-hidden="true"></div>
   <main>
     <h1>ASC27 学习实验台</h1>
-    <a class="download" href="https://github.com/Torvalds-LIANG/WildChickenSuperComputing/releases/download/v2.0.0/asc-skill-tree-portable.zip">下载</a>
-    <p class="meta">v2.0.0 · Windows x64 · 264 MB</p>
+    <div class="actions">
+      <a class="download" href="https://github.com/Torvalds-LIANG/WildChickenSuperComputing/releases/download/v2.0.0/asc-skill-tree-portable.zip">下载</a>
+      <a class="download pet" href="https://torvalds-liang.github.io/DarioHasOnlyGotOneBall/">下载伴学桌宠 · 橙色大肥球</a>
+    </div>
+    <p class="meta">v2.0.0 · Windows x64 · 264 MB · 解压即用</p>
     <p class="hash" title="ED136ED1669109563F54C1C8C19588FF6B44DE2B6114BA6DDCC18C90970D2005">SHA-256 ED136ED16691…C90970D2005</p>
+    <p class="pet-note">配套桌宠会读取这里的进度：点一下弹出当前节点的知识，唱歌跳舞也不耽误</p>
+    <p class="hint">遇到问题？<a href="https://github.com/Torvalds-LIANG/WildChickenSuperComputing">查看仓库</a></p>
   </main>
   <script>
   (() => {
