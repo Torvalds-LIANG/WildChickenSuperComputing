@@ -1,4 +1,4 @@
-# ASC27 学习实验台 2.0 · 便携版
+# ASC27 学习实验台 2.0.1 · 便携版
 
 给零基础备赛 ASC27 的本地自学软件：**38 课 / 114 个练习**。课程内代码框可以直接编辑，并用**当前编辑内容**真实编译/执行，显示工具链、标准输出、错误输出和退出码。内置 C++17、Bash、Make、OpenMP、MS-MPI、OpenBLAS、HPL 2.3、CloverLeaf 与 clang-format，下载解压即可使用，不依赖本机 Node、编译器或 MPI。
 
@@ -6,12 +6,19 @@
 
 - 在线下载页：<https://torvalds-liang.github.io/WildChickenSuperComputing/>
 - 最新版：<https://github.com/Torvalds-LIANG/WildChickenSuperComputing/releases/latest>
-- 文件：`asc-skill-tree-portable.zip`（276,518,687 字节，约 264 MiB）
-- SHA-256：`ED136ED1669109563F54C1C8C19588FF6B44DE2B6114BA6DDCC18C90970D2005`
-- 解压后约 928 MiB（973,164,273 字节）
+- 文件：`asc-skill-tree-portable.zip`（276,521,506 字节，约 264 MiB）
+- SHA-256：`8B5D4F314B91C7BD20A388399E7D8A62DFC11BDE2B4518031CD5EDB6FEFAA5B4`
+- 解压后约 928 MiB（973,170,170 字节）
 - 平台：Windows 10 / 11 x64
 
 ## 使用
+
+## 2.0.1 修复
+
+- 修复 `cpp-build` 的 O0/O2 示例缺少 `workload.cpp`、`broken.cpp` 的问题；编译失败现在返回真实非零退出码。
+- 课内共享目录只补齐缺失文件，不覆盖学习者已经修改过的内容。
+- 依赖本课工程产物、集群调度器、Intel oneAPI、CUDA 或 Nsight 的命令，改为「工程命令 / 实机命令」参考卡，不再在课内沙箱里伪装成可运行示例并报缺失文件。
+- 逐课审计了全部课程示例；可运行示例保留编辑器和真实执行，工程/实机命令保留原文与复制入口。
 
 1. 解压**整个** zip（不要只复制启动脚本）。
 2. 双击 `启动 ASC27 技能树.cmd`。
