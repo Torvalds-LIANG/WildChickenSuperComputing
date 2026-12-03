@@ -1,4 +1,4 @@
-# ASC27 学习实验台 2.0.1 · 便携版
+# ASC27 学习实验台 2.0.2 · 便携版
 
 给零基础备赛 ASC27 的本地自学软件：**38 课 / 114 个练习**。课程内代码框可以直接编辑，并用**当前编辑内容**真实编译/执行，显示工具链、标准输出、错误输出和退出码。内置 C++17、Bash、Make、OpenMP、MS-MPI、OpenBLAS、HPL 2.3、CloverLeaf 与 clang-format，下载解压即可使用，不依赖本机 Node、编译器或 MPI。
 
@@ -6,12 +6,18 @@
 
 - 在线下载页：<https://torvalds-liang.github.io/WildChickenSuperComputing/>
 - 最新版：<https://github.com/Torvalds-LIANG/WildChickenSuperComputing/releases/latest>
-- 文件：`asc-skill-tree-portable.zip`（276,521,506 字节，约 264 MiB）
-- SHA-256：`8B5D4F314B91C7BD20A388399E7D8A62DFC11BDE2B4518031CD5EDB6FEFAA5B4`
-- 解压后约 928 MiB（973,170,170 字节）
+- 文件：`asc-skill-tree-portable.zip`（276,521,877 字节，约 264 MiB）
+- SHA-256：`1BE7A9B4CAE72C541F6F1D159BD43D393F984DB39EEC5B74B017F35B7473279E`
+- 解压后约 928 MiB（973,171,193 字节）
 - 平台：Windows 10 / 11 x64
 
 ## 使用
+
+## 2.0.2 修复
+
+- 修复代码题 token 检查对空格和换行敏感的问题：`long long sum = 0`、`for (int i = 0; ...)` 等正常格式不再被误判成“没有实际使用算法”。
+- 37 道代码题的正确解全部增加“随包格式化器排版后仍能通过”的回归。
+- 保留 2.0.1 的工程命令/实机命令分类和课内示例缺文件修复。
 
 ## 2.0.1 修复
 
